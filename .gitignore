@@ -1,0 +1,8 @@
+# Logs locales (correos simulados con datos de prueba)
+logs/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

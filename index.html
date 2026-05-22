@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Gases IoT</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h1>Sistema IoT de Monitoreo de Gases</h1>
+
+        <p class="descripcion">
+            Proyecto académico utilizando ESP32 y sensores MQ-2 / MQ-7 para
+            detectar niveles de humo y monóxido de carbono en tiempo real.
+        </p>
+
+        <section class="info">
+
+            <h2 class="titulo-seccion">1. Creación de la página web</h2>
+
+            <p class="descripcion">
+                Un sitio claro y atractivo construido con HTML5 y CSS3, pensado
+                para informar sobre el Internet de las Cosas (IoT) y su papel en
+                la seguridad del hogar, especialmente para los adultos mayores.
+            </p>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+                    <div class="info-icono" aria-hidden="true">IoT</div>
+                    <h3>¿Qué es el IoT?</h3>
+                    <p>
+                        El Internet de las Cosas conecta objetos cotidianos a
+                        internet para que recolecten datos, se comuniquen entre
+                        sí y reaccionen al entorno. En este proyecto, un ESP32
+                        con sensores de gas envía lecturas a un servidor para
+                        monitorearlas en tiempo real.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icono" aria-hidden="true">Hogar</div>
+                    <h3>Beneficios en el hogar</h3>
+                    <ul>
+                        <li>Monitoreo continuo del ambiente, las 24 horas.</li>
+                        <li>Alertas tempranas ante fugas de gas o humo.</li>
+                        <li>Control remoto desde el celular o el computador.</li>
+                        <li>Ahorro de energía y mayor tranquilidad familiar.</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icono" aria-hidden="true">+65</div>
+                    <h3>Seguridad para adultos mayores</h3>
+                    <p>
+                        Las personas mayores pueden tener dificultades para
+                        percibir olores o reaccionar rápido ante una fuga. Un
+                        sistema IoT detecta el peligro automáticamente y avisa
+                        a familiares o cuidadores antes de que ocurra una
+                        emergencia.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icono" aria-hidden="true">Gas</div>
+                    <h3>Riesgos del gas y cómo prevenirlos</h3>
+                    <p>
+                        El monóxido de carbono y el humo son invisibles e
+                        inodoros en muchos casos, y pueden causar intoxicación o
+                        incendios. Con sensores MQ-2 / MQ-7 y un ESP32, la
+                        tecnología detecta concentraciones peligrosas y activa
+                        alertas inmediatas.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="info">
+
+            <h2 class="titulo-seccion">2. Construcción del formulario</h2>
+
+            <p class="descripcion">
+                Registra los datos del hogar y una lectura del sensor de CO<sub>2</sub>.
+                Al enviar, PHP guarda en MySQL y notifica por correo a un familiar
+                (con <code>mail()</code>; en XAMPP local también se guarda una copia
+                en <code>logs/correos.txt</code>).
+            </p>
+
+            <form class="formulario" action="registrar_hogar.php" method="POST" novalidate>
+
+                <div class="campo">
+                    <label for="direccion">Dirección del hogar</label>
+                    <input type="text" id="direccion" name="direccion"
+                           placeholder="Calle 10 # 25-30, Barrio Centro" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Número telefónico de contacto</label>
+                    <input type="tel" id="telefono" name="telefono"
+                           pattern="[0-9+\s-]{7,15}"
+                           placeholder="3001234567" required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo_familiar">Correo del familiar a notificar</label>
+                    <input type="email" id="correo_familiar" name="correo_familiar"
+                           placeholder="familiar@correo.com" required>
+                    <small class="ayuda">
+                        Recibirá un mensaje con los datos registrados y el estado del sensor.
+                    </small>
+                </div>
+
+                <fieldset class="campo-grupo">
+                    <legend>Habitante 1</legend>
+                    <div class="campo-fila">
+                        <div class="campo">
+                            <label for="hab1_nombre">Nombres</label>
+                            <input type="text" id="hab1_nombre" name="hab1_nombre" required>
+                        </div>
+                        <div class="campo">
+                            <label for="hab1_apellido">Apellidos</label>
+                            <input type="text" id="hab1_apellido" name="hab1_apellido" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="campo-grupo">
+                    <legend>Habitante 2</legend>
+                    <div class="campo-fila">
+                        <div class="campo">
+                            <label for="hab2_nombre">Nombres</label>
+                            <input type="text" id="hab2_nombre" name="hab2_nombre" required>
+                        </div>
+                        <div class="campo">
+                            <label for="hab2_apellido">Apellidos</label>
+                            <input type="text" id="hab2_apellido" name="hab2_apellido" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <label for="lectura_co2">Lectura del sensor de CO<sub>2</sub> (ppm)</label>
+                    <input type="number" id="lectura_co2" name="lectura_co2"
+                           min="0" max="5000" step="0.1"
+                           placeholder="Ej. 350" required>
+                    <small class="ayuda">
+                        Puede ser una lectura real del ESP32 o un valor simulado.
+                    </small>
+                </div>
+
+                <div class="botones">
+                    <button type="submit" class="boton">Enviar datos</button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="info simulador-seccion">
+
+            <h2 class="titulo-seccion">3. Conexión con el ESP32</h2>
+
+            <p class="descripcion">
+                Sin placa física, este panel simula un ESP32 conectado a WiFi que lee
+                el sensor en el pin GPIO 34 y envía lecturas por HTTP POST al servidor,
+                igual que haría el código en Arduino.
+            </p>
+
+            <div class="sim-panel" aria-label="Simulador ESP32">
+
+                <div class="sim-cabecera">
+                    <span class="sim-chip">ESP32</span>
+                    <span id="sim-wifi" class="sim-wifi">Conectado (simulado)</span>
+                </div>
+
+                <div class="sim-cuerpo">
+
+                    <div class="sim-display">
+                        <p><strong>ADC (GPIO 34):</strong> <span id="sim-adc">614</span> / 4095</p>
+                        <p><strong>CO₂ simulado:</strong> <span id="sim-ppm-display" class="sim-valor seguro">150</span> ppm</p>
+                        <p><strong>Estado:</strong> <span id="sim-estado" class="sim-badge seguro">Seguro</span></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sim-slider">Potenciómetro / sensor (simulación Wokwi)</label>
+                        <input type="range" id="sim-slider" min="0" max="4095" value="614">
+                    </div>
+
+                    <div class="campo-fila sim-controles">
+                        <div class="campo">
+                            <label for="sim-ppm">PPM manual</label>
+                            <input type="number" id="sim-ppm" min="0" max="1000" value="150">
+                        </div>
+                        <div class="campo">
+                            <label for="sim-intervalo">Intervalo automático</label>
+                            <select id="sim-intervalo">
+                                <option value="3">3 segundos</option>
+                                <option value="5" selected>5 segundos</option>
+                                <option value="10">10 segundos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="botones sim-botones">
+                        <button type="button" id="sim-enviar" class="boton">Enviar al servidor</button>
+                        <button type="button" id="sim-auto" class="boton boton-secundario">Iniciar envío automático</button>
+                        <button type="button" id="sim-aleatorio" class="boton boton-secundario">Valor aleatorio</button>
+                    </div>
+
+                    <p class="ayuda sim-destino">
+                        Destino: <code>POST recibir_datos.php</code> con parámetro <code>ppm</code>
+                    </p>
+
+                    <div class="sim-log-contenedor">
+                        <h3>Registro de envíos</h3>
+                        <div id="sim-log" class="sim-log"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="info">
+
+            <h2 class="titulo-seccion">4. Procesamiento con PHP</h2>
+
+            <p class="descripcion">
+                Al enviar el formulario, <code>registrar_hogar.php</code> recibe los datos,
+                los guarda en MySQL, clasifica el nivel de riesgo y envía un correo al
+                familiar con <code>mail()</code>. Si XAMPP no tiene SMTP configurado,
+                el mensaje se registra en <code>logs/correos_YYYY-MM-DD.txt</code>.
+            </p>
+
+        </section>
+
+        <section class="info">
+
+            <h2 class="titulo-seccion">5. Diseño de la base de datos</h2>
+
+            <p class="descripcion">
+                Base de datos <strong>gestion_datos</strong> en MySQL. La tabla
+                <code>hogares</code> almacena los datos del formulario; la tabla
+                <code>lecturas</code> guarda el historial enviado por el ESP32 o el simulador.
+            </p>
+
+            <h3 class="subtitulo-bd">Tabla <code>hogares</code> (registro del formulario)</h3>
+
+            <table class="tabla-esquema">
+                <tr>
+                    <th>Campo del proyecto</th>
+                    <th>Columna en MySQL</th>
+                    <th>Tipo</th>
+                </tr>
+                <tr>
+                    <td>Dirección</td>
+                    <td><code>direccion</code></td>
+                    <td>VARCHAR(150)</td>
+                </tr>
+                <tr>
+                    <td>Teléfono</td>
+                    <td><code>telefono</code></td>
+                    <td>VARCHAR(20)</td>
+                </tr>
+                <tr>
+                    <td>Nombres de los habitantes</td>
+                    <td><code>hab1_nombre</code>, <code>hab1_apellido</code>,<br>
+                        <code>hab2_nombre</code>, <code>hab2_apellido</code></td>
+                    <td>VARCHAR(60) c/u</td>
+                </tr>
+                <tr>
+                    <td>Lectura del sensor</td>
+                    <td><code>lectura_co2</code> + <code>estado</code></td>
+                    <td>FLOAT + VARCHAR(30)</td>
+                </tr>
+                <tr>
+                    <td>Fecha y hora del registro</td>
+                    <td><code>fecha_registro</code></td>
+                    <td>DATETIME (automático)</td>
+                </tr>
+            </table>
+
+            <h3 class="subtitulo-bd">Tabla <code>lecturas</code> (histórico del sensor)</h3>
+
+            <table class="tabla-esquema">
+                <tr>
+                    <th>Columna</th>
+                    <th>Descripción</th>
+                    <th>Tipo</th>
+                </tr>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>Identificador único</td>
+                    <td>INT AUTO_INCREMENT</td>
+                </tr>
+                <tr>
+                    <td><code>valor_gas</code></td>
+                    <td>Lectura del sensor (ppm)</td>
+                    <td>FLOAT</td>
+                </tr>
+                <tr>
+                    <td><code>estado</code></td>
+                    <td>Seguro / Precaución / Peligro</td>
+                    <td>VARCHAR(30)</td>
+                </tr>
+                <tr>
+                    <td><code>fecha_hora</code></td>
+                    <td>Fecha y hora del registro</td>
+                    <td>DATETIME (automático)</td>
+                </tr>
+            </table>
+
+            <p class="ayuda esquema-nota">
+                Script completo: <code>database.sql</code> — impórtalo en phpMyAdmin
+                (base <code>gestion_datos</code>, puerto 3307).
+            </p>
+
+        </section>
+
+        <h2>Niveles de Riesgo</h2>
+
+        <section class="tarjetas">
+
+            <div class="tarjeta seguro">
+                <h2>Seguro</h2>
+                <p>Menos de 200 ppm</p>
+            </div>
+
+            <div class="tarjeta precaucion">
+                <h2>Precaución</h2>
+                <p>Entre 200 y 400 ppm</p>
+            </div>
+
+            <div class="tarjeta peligro">
+                <h2>Peligro</h2>
+                <p>Más de 400 ppm</p>
+            </div>
+
+        </section>
+
+        <section class="botones">
+            <a href="dashboard.php" class="boton">Ver Dashboard</a>
+        </section>
+
+    </main>
+
+    <script src="simulador_esp32.js"></script>
+</body>
+</html>

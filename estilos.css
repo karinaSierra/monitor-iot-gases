@@ -1,0 +1,488 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f9;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor {
+    width: 80%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #1f3c88;
+    text-align: center;
+}
+
+h2 {
+    color: #1f3c88;
+}
+
+.descripcion {
+    text-align: center;
+    font-size: 1.05em;
+    color: #555;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th {
+    background: #1f3c88;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.tarjeta {
+    flex: 1 1 200px;
+    min-width: 180px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta h2 {
+    margin: 0 0 10px 0;
+    color: inherit;
+}
+
+.tarjeta.seguro,
+.tarjeta.seguro h2 {
+    background: #b8e6c1;
+    color: #2f6b3a;
+    font-weight: bold;
+}
+
+.tarjeta.precaucion,
+.tarjeta.precaucion h2 {
+    background: #ffe4b5;
+    color: #8a5a00;
+    font-weight: bold;
+}
+
+.tarjeta.peligro,
+.tarjeta.peligro h2 {
+    background: #f9c0c0;
+    color: #8a2b2b;
+    font-weight: bold;
+}
+
+.seguro    { color: #2f6b3a; font-weight: bold; }
+.precaucion { color: #8a5a00; font-weight: bold; }
+.peligro   { color: #8a2b2b; font-weight: bold; }
+
+table .seguro,
+table .precaucion,
+table .peligro {
+    background: transparent;
+}
+
+table .seguro    { color: #4a9a5a; }
+table .precaucion { color: #c98a2b; }
+table .peligro   { color: #c94a4a; }
+
+.boton {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #1f3c88;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.boton:hover {
+    background: #16306e;
+}
+
+.botones {
+    text-align: center;
+}
+
+.info {
+    margin: 40px 0;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 10px;
+    border-bottom: 3px solid #1f3c88;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+.info {
+    text-align: center;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.info-card {
+    background: #f8fafd;
+    border: 1px solid #e3e8f0;
+    border-left: 5px solid #1f3c88;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+    color: #1f3c88;
+    margin: 10px 0;
+}
+
+.info-card p,
+.info-card li {
+    color: #444;
+    line-height: 1.5;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.info-icono {
+    display: inline-block;
+    background: #1f3c88;
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+.formulario {
+    max-width: 700px;
+    margin: 25px auto 0 auto;
+    text-align: left;
+    background: #f8fafd;
+    border: 1px solid #e3e8f0;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #1f3c88;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c8d1e0;
+    border-radius: 8px;
+    font-size: 1em;
+    background: white;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #1f3c88;
+    box-shadow: 0 0 0 3px rgba(31, 60, 136, 0.15);
+}
+
+.campo-grupo {
+    border: 1px dashed #c8d1e0;
+    border-radius: 10px;
+    padding: 15px 20px 5px 20px;
+    margin-bottom: 18px;
+}
+
+.campo-grupo legend {
+    padding: 0 8px;
+    font-weight: bold;
+    color: #1f3c88;
+}
+
+.campo-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ayuda {
+    display: block;
+    margin-top: 4px;
+    color: #777;
+    font-size: 0.85em;
+}
+
+button.boton {
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+.alerta {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border-left: 5px solid;
+    font-weight: bold;
+}
+
+.alerta-ok {
+    background: #e6f6ea;
+    border-color: #4a9a5a;
+    color: #2f6b3a;
+}
+
+.alerta-error {
+    background: #fde9e9;
+    border-color: #c94a4a;
+    color: #8a2b2b;
+}
+
+.alerta-info {
+    background: #e8f0fc;
+    border-color: #1f3c88;
+    color: #1f3c88;
+    font-weight: normal;
+}
+
+.alerta ul {
+    margin: 8px 0 0 0;
+    font-weight: normal;
+}
+
+@media (max-width: 600px) {
+    .campo-fila {
+        grid-template-columns: 1fr;
+    }
+    .formulario {
+        padding: 20px;
+    }
+}
+
+.simulador-seccion .sim-panel {
+    max-width: 700px;
+    margin: 25px auto 0 auto;
+    text-align: left;
+    border: 2px solid #1f3c88;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.sim-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1f3c88;
+    color: white;
+    padding: 12px 20px;
+}
+
+.sim-chip {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sim-wifi {
+    font-size: 0.9em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.sim-wifi-ok {
+    background: #b8e6c1;
+    color: #2f6b3a;
+}
+
+.sim-wifi-enviando {
+    background: #ffe4b5;
+    color: #8a5a00;
+}
+
+.sim-wifi-error {
+    background: #f9c0c0;
+    color: #8a2b2b;
+}
+
+.sim-cuerpo {
+    padding: 20px 25px;
+    background: #f8fafd;
+}
+
+.sim-display {
+    background: #1a1a2e;
+    color: #00ff88;
+    font-family: "Courier New", monospace;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.sim-display p {
+    margin: 6px 0;
+}
+
+.sim-valor.seguro,
+.sim-badge.seguro {
+    color: #7dcea0;
+}
+
+.sim-valor.precaucion,
+.sim-badge.precaucion {
+    color: #f5c842;
+}
+
+.sim-valor.peligro,
+.sim-badge.peligro {
+    color: #ff6b6b;
+}
+
+.sim-badge {
+    font-weight: bold;
+}
+
+#sim-slider {
+    width: 100%;
+    accent-color: #1f3c88;
+}
+
+.sim-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.boton-secundario {
+    background: #5a7ab5;
+}
+
+.boton-secundario:hover,
+.boton.activo {
+    background: #16306e;
+}
+
+.boton.activo {
+    background: #c94a4a;
+}
+
+.sim-destino {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.sim-destino code {
+    background: #e8edf5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.sim-log-contenedor h3 {
+    color: #1f3c88;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.sim-log {
+    background: #1a1a2e;
+    color: #ccc;
+    font-family: "Courier New", monospace;
+    font-size: 0.85em;
+    padding: 12px;
+    border-radius: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.sim-log-linea {
+    margin: 4px 0;
+}
+
+.sim-log-linea.ok {
+    color: #7dcea0;
+}
+
+.sim-log-linea.error {
+    color: #ff6b6b;
+}
+
+.subtitulo-bd {
+    color: #1f3c88;
+    margin: 28px 0 10px 0;
+    font-size: 1.05em;
+    text-align: left;
+}
+
+.tabla-esquema {
+    margin-top: 10px;
+    font-size: 0.95em;
+}
+
+.tabla-esquema td:first-child {
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+}
+
+.tabla-esquema code {
+    background: #e8edf5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.esquema-nota {
+    text-align: center;
+    margin-top: 20px;
+}
